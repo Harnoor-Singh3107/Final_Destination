@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="navbar.css"> 
+    <link rel="stylesheet" href="categories.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Minimal custom styling for the profile card */
+        .profile-container {
+            max-width: 600px;
+            margin: 150px auto 50px auto;
+            background-color: var(--card-background);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        .profile-container h2 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .profile-info p {
+            font-size: 1.1em;
+            margin: 15px 0;
+            padding: 10px;
+            background: #333;
+            border-radius: 5px;
+            text-align: left;
+        }
+        .profile-info span {
+            font-weight: bold;
+            color: var(--light-text);
+            display: inline-block;
+            width: 120px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img class="logo" src="logo.png" alt="Logo">
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <nav>
+            <ul class="nav_links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="packages.html">Packages</a></li>
+            </ul>
+        </nav>
+        <div id="logged-out-nav" class="header_right">
+            <a href="login.html" class="cta"><button>Login</button></a>
+        </div>
+        <div id="logged-in-nav" class="header_right profile-menu-container" style="display: none;">
+            <div class="profile-menu">
+                <i class="fa-solid fa-user-circle profile-icon"></i>
+                <div class="dropdown-content">
+                    <a href="profile.html">My Profile</a>
+                    <a href="#">Settings</a>
+                    <a href="#" id="sign-out-btn">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="profile-container">
+        <i class="fa-solid fa-user-circle" style="font-size: 4em; color: var(--primary-color); margin-bottom: 20px;"></i>
+        <h2>Welcome, Traveler!</h2>
+        
+        <div class="profile-info" id="profile-details">
+            <p><span>Full Name:</span> <span id="display-name">N/A</span></p>
+            <p><span>Email:</span> <span id="display-email">N/A</span></p>
+            <p><span>Country:</span> <span id="display-country">N/A</span></p>
+            <p><span>Phone:</span> <span id="display-phone">N/A</span></p>
+        </div>
+        
+        <a href="index.html" class="book-button" style="margin-top: 30px; display: inline-block;">Go to Home</a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const userDataString = localStorage.getItem('currentUser');
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+            if (userDataString && isLoggedIn) {
+                try {
+                    const userData = JSON.parse(userDataString);
+                    
+                    // Populate the HTML elements
+                    document.getElementById('display-name').textContent = userData.fullName || 'Not provided';
+                    document.getElementById('display-email').textContent = userData.email || 'Not provided';
+                    document.getElementById('display-country').textContent = userData.country || 'Not provided';
+                    document.getElementById('display-phone').textContent = userData.phone || 'Not provided';
+                    
+                    // Set the welcome message
+                    document.querySelector('.profile-container h2').textContent = `Welcome, ${userData.fullName.split(' ')[0]}!`;
+                    
+                } catch (error) {
+                    console.error("Error parsing user data from localStorage:", error);
+                    // Handle error or redirect
+                    window.location.href = "login.html";
+                }
+            } else {
+                // Not logged in or data is missing, redirect to login
+                alert("You need to log in to view your profile.");
+                window.location.href = "login.html"; 
+            }
+        });
+    </script>
+    
+    <script src="main.js"></script>
+</body>
+</html>

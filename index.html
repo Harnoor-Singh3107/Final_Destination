@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Destination</title>
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chose_section.css">
+    <link rel="stylesheet" href="categories.css">
+    <link rel="stylesheet" href="review.css">
+    <link rel="stylesheet" href="package.css">
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <img class="logo" src="logo.png" alt="Logo">
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <nav>
+            <ul class="nav_links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="packages.html">Packages</a></li>
+            </ul>
+        </nav>
+
+        <div id="logged-out-nav" class="header_right">
+            <a href="login.html" class="cta"><button>Login</button></a>
+        </div>
+
+        <div id="logged-in-nav" class="header_right profile-menu-container" style="display: none;">
+            <div class="profile-menu">
+                <i class="fa-solid fa-user-circle profile-icon"></i>
+                <div class="dropdown-content">
+                    <a href="profile.html">My Profile</a>
+                    <!-- <a href="#">Settings</a> -->
+                    <a href="#" id="sign-out-btn">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="banner-slider">
+            <div class="slide">
+                <img src="Images/Banner-1.jpg" alt="A beautiful mountain landscape">
+                <div class="banner-content" id="b1">
+                    <h1>DISCOVER NEW WORLDS</h1>
+                    <h2>Your journey starts here</h2>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img src="Images/Banner-2.jpg" alt="A beach with clear blue water">
+                <div class="banner-content" id="b2">
+                    <h1>RELAX & RECHARGE</h1>
+                    <h2>Find your perfect beach getaway</h2>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img src="Images/Banner-3.jpg" alt="A cityscape at night">
+                <div class="banner-content" id="b3">
+                    <h1>EXPLORE THE CITY</h1>
+                    <h2>Uncover urban adventures</h2>
+                </div>
+            </div>
+        </div>
+        <div class="slider-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+        <div class="arrow">
+            <button id="prev">❮</button>
+            <button id="next">❯</button>
+        </div>
+    </section>
+    <main>
+        <div class="search-form-container">
+            <div class="form-field">
+                <i class="fa-solid fa-location-dot"></i>
+                <input type="text" placeholder="Where do you want to go?" />
+            </div>
+            <div class="form-field">
+                <i class="fa-solid fa-calendar-days"></i>
+                <input type="text" placeholder="Check in date" onfocus="(this.type='date')"
+                    onblur="(this.type='text')" />
+            </div>
+            <div class="form-field">
+                <i class="fa-solid fa-calendar-check"></i>
+                <input type="text" placeholder="Check out date" onfocus="(this.type='date')"
+                    onblur="(this.type='text')" />
+            </div>
+            <div class="form-field">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" placeholder="1 Adult" />
+            </div>
+
+            <a href="packages.html"><button class="book-button">Book Now</button></a>
+        </div>
+
+        <section class="why-choose-us">
+            <div class="section-title-container">
+                <h1>CURATED <span>OFF-THE-BEATEN-PATH</span> EXPERIENCES</h1>
+            </div>
+
+            <div class="main-content-grid">
+                <div class="left-column">
+                    <div class="why-choose-us-label">
+                        Why Choose Us?
+                    </div>
+
+                    <div class="main-title-container">
+                        <h1>DISCOVER YOUR <span>TRAVEL</span><br>BEGINS HERE</h1>
+                    </div>
+
+                    <div class="right-text-container">
+                        <p>
+                            We are a trusted travel agent providing unforgettable travel experience, with a team of
+                            experts and a wide network, we ensure every detail of your perfect journey runs perfectly.
+                        </p>
+                        <a href="#" class="learn-more-link">
+                            LEARN MORE
+                            <i class="fa-solid fa-bars"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="right-column">
+                    <div class="image-grid">
+                        <img id="main-image" class="main-image" src="Images/mountain1.jpg"
+                            alt="Main travel destination">
+                        <img id="small-image-1" src="Images/mountain2.jpg" alt="Small travel image 1">
+                        <img id="small-image-2" src="Images/mountain3.jpg" alt="Small travel image 2">
+                    </div>
+
+                    <div class="category-buttons">
+                        <button class="active">Mountain</button>
+                        <button>Beach</button>
+                        <button>Island</button>
+                        <button>Museum</button>
+                        <button>Legacy</button>
+                        <button>History</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="categories">
+            <section class="packages-section">
+                <h2 class="section-title">Discover <span>Around</span> the World </h2>
+                <div class="slider-container">
+                    <button class="arrow-button prev-button">&#10094;</button>
+                    <div class="slider" id="package-slider">
+                        <div class="item">
+                            <img src="Images/usa.jpg" alt="Santorini">
+                            <div class="card-content">
+                                <h1>U.S.A.</h1>
+                                <h2>Where history meets the sea</h2>
+                                <a href="packages.html"><button class="card-button">Book Now</button></a>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <img src="Images/india.jpg" alt="Pyramids">
+                            <div class="card-content">
+                                <h1>India</h1>
+                                <h2>Journey through ancient wonders</h2>
+                                <a href="packages.html"><button class="card-button">Book Now</button></a>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <img src="Images/japan.jpg" alt="Mount Fuji">
+                            <div class="card-content">
+                                <h1>Japan</h1>
+                                <h2>Explore the land of the rising sun</h2>
+                                <a href="packages.html"><button class="card-button">Book Now</button></a>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <img src="Images/italy.jpg" alt="Christ the Redeemer">
+                            <div class="card-content">
+                                <h1>Italy</h1>
+                                <h2>Feel the carnival rhythm</h2>
+                                <a href="packages.html"><button class="card-button">Book Now</button></a>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <img src="Images/france.jpg" alt="Eiffel Tower">
+                            <div class="card-content">
+                                <h1>France</h1>
+                                <h2>A city of love, food & art</h2>
+                                <a href="packages.html"><button class="card-button">Book Now</button></a>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <img src="Images/uae.jpg" alt="Burj Khalifa">
+                            <div class="card-content">
+                                <h1>U.A.E.</h1>
+                                <h2>Desert luxury and modern marvels</h2>
+                                <a href="packages.html"><button class="card-button">Book Now</button></a>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="arrow-button next-button">&#10095;</button>
+                </div>
+            </section>
+        </div>
+
+        <section class="how-it-works-section">
+            <div class="how-it-works-content">
+                <div class="how-it-works-left">
+                    <h2>Book Your Next Adventure in Just 4 Steps!</h2>
+                    <p>Traveling should be exciting, not complicated! At Bavro Travel & Tour Agency, we make booking
+                        your
+                        trip quick, simple, and stress-free. Just follow these four easy steps and get ready for an
+                        unforgettable experience!</p>
+                    <div class="steps-grid">
+                        <div class="step-item">
+                            <i class="fa-solid fa-map-marker-alt"></i>
+
+                            <div class="step-text">
+                                <h4>Pick Your Destination</h4>
+                                <p>Our experienced team ensures your trip is stress-free, safe, and well-planned.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <i class="fa-solid fa-sliders"></i>
+
+                            <div class="step-text">
+                                <h4>Customize Your Trip</h4>
+                                <p>Our experienced team ensures your trip is stress-free, safe, and well-planned.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <i class="fa-solid fa-ticket"></i>
+
+                            <div class="step-text">
+                                <h4>Book & Confirm</h4>
+                                <p>Our experienced team ensures your trip is stress-free, safe, and well-planned.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <i class="fa-solid fa-plane-departure"></i>
+
+                            <div class="step-text">
+                                <h4>Travel & Enjoy</h4>
+                                <p>Our experienced team ensures your trip is stress-free, safe, and well-planned.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="how-it-works-right">
+                    <div class="gradient"></div>
+                    <img src="Images/traveler.jpg" alt="A traveler with a backpack smiling">
+                </div>
+            </div>
+        </section>
+
+        <div class="packages">
+            <section class="packages-section">
+                <h2 class="packages-title">Our Best Travel Packages</h2>
+                <div class="packages-grid">
+                    <!-- Card 1 -->
+                    <div class="card-container">
+                        <!-- Image Section -->
+                        <div class="image-section">
+                            <img src="Images/tokyo.jpg"
+                                alt="People in traditional Japanese kimonos in a bustling street in Tokyo">
+                            <div class="sale-badge">SALE</div>
+                            <div class="overlay-box">
+                                <div class="overlay-content">
+                                    <div class="info-group">
+                                        <i class="fa-regular fa-clock icon"></i>
+                                        <span class="font-medium">1 Week</span>
+                                    </div>
+                                    <div class="actions-group">
+                                        <i class="fa-solid fa-envelope"></i>
+                                        <i class="fa-solid fa-link"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Content Section -->
+                        <div class="content-section">
+                            <!-- Location -->
+                            <div class="location">
+                                <i class="fa-solid fa-location-dot icon"></i>
+                                <div>
+                                    <h2>Tokyo</h2>
+                                    <p>Japan</p>
+                                </div>
+                            </div>
+                            <div class="description">
+                                <p>Experience the alluring beauty and bustling energy of Tokyo through our immersive
+                                    tour with a good guide.</p>
+                            </div>
+                        </div>
+                        <!-- Bottom Section -->
+                        <div class="bottom-section">
+                            <a href="package_detail.html" class="details-button">Details</a>
+                            <div class="price-info">
+                                <span class="from-text">From</span>
+                                <div class="price-group">
+                                    <span class="current-price">$ 480</span>
+                                    <span class="old-price">$ 600</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="card-container">
+                        <div class="image-section">
+                            <img src="Images/venice.jpg" alt="A beautiful view of the canals in Venice">
+                            <div class="sale-badge">SALE</div>
+                            <div class="overlay-box">
+                                <div class="overlay-content">
+                                    <div class="info-group">
+                                        <i class="fa-regular fa-clock icon"></i>
+                                        <span class="font-medium">10 Days</span>
+                                    </div>
+                                    <div class="actions-group">
+                                        <i class="fa-solid fa-envelope"></i>
+                                        <i class="fa-solid fa-link"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="content-section">
+                            <div class="location">
+                                <i class="fa-solid fa-location-dot icon"></i>
+                                <div>
+                                    <h2>Venice</h2>
+                                    <p>Italy</p>
+                                </div>
+                            </div>
+                            <div class="description">
+                                <p>Discover the romantic charm of Venice with a gondola ride through its historic canals
+                                    and ancient streets.</p>
+                            </div>
+                        </div>
+                        <div class="bottom-section">
+                            <button class="details-button">Details</button>
+                            <div class="price-info">
+                                <span class="from-text">From</span>
+                                <div class="price-group">
+                                    <span class="current-price">$ 550</span>
+                                    <span class="old-price">$ 700</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="card-container">
+                        <div class="image-section">
+                            <img src="Images/paris.jpg" alt="The iconic Eiffel Tower at sunset in Paris">
+                            <div class="sale-badge">SALE</div>
+                            <div class="overlay-box">
+                                <div class="overlay-content">
+                                    <div class="info-group">
+                                        <i class="fa-regular fa-clock icon"></i>
+                                        <span class="font-medium">1 Week</span>
+                                    </div>
+                                    <div class="actions-group">
+                                        <i class="fa-solid fa-envelope"></i>
+                                        <i class="fa-solid fa-link"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="content-section">
+                            <div class="location">
+                                <i class="fa-solid fa-location-dot icon"></i>
+                                <div>
+                                    <h2>Paris</h2>
+                                    <p>France</p>
+                                </div>
+                            </div>
+                            <div class="description">
+                                <p>Indulge in the Parisian lifestyle with a tour of the city's artistic landmarks and
+                                    vibrant culture.</p>
+                            </div>
+                        </div>
+                        <div class="bottom-section">
+                            <button class="details-button">Details</button>
+                            <div class="price-info">
+                                <span class="from-text">From</span>
+                                <div class="price-group">
+                                    <span class="current-price">$ 620</span>
+                                    <span class="old-price">$ 850</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="hero-review">
+            <div class="review-header-content">
+                <div class="review-header-left">
+                    <h2 class="review-title">Loved by Travelers, <br> Recommended Worldwide</h2>
+                </div>
+                <div class="review-header-right">
+                    <p class="review-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla velit mi,
+                        rhoncus vitae volutpat porttitor, faucibus sit amet neque. Curabitur nec purus rutrum, porta
+                        massa id, luctus dolor. Cras vulputate accumsan enim.</p>
+                    <a href="#" class="explore-link">
+                        Discover Now
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="feather feather-arrow-right">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="review-cards-section">
+            <div class="review-cards-grid">
+                <div class="review-card card-1">
+                    <p class="review-quote">I had a wonderful experience booking my trip through this platform. The
+                        process was smooth and customer support was very helpful throughout.</p>
+                    <div class="review-author">
+                        <img class="author-avatar" src="https://placehold.co/50x50/ff4757/fff?text=AP"
+                            alt="Anita Patel">
+                        <div class="author-info">
+                            <h4>Anita Patel</h4>
+                            <p>Freelance Designer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card card-2">
+                    <p class="review-quote">The booking system is very easy to use and everything was transparent. I
+                        found great deals and had no issues during my journey.</p>
+                    <div class="review-author">
+                        <img class="author-avatar" src="https://placehold.co/50x50/2ecc71/fff?text=RK"
+                            alt="Rohan Kumar">
+                        <div class="author-info">
+                            <h4>Rohan Kumar</h4>
+                            <p>Entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card card-3">
+                    <p class="review-quote">I love how simple and convenient it was to plan my trip. The recommendations
+                        were spot on and I will definitely use this again.</p>
+                    <div class="review-author">
+                        <img class="author-avatar" src="https://placehold.co/50x50/3498db/fff?text=NS"
+                            alt="Neha Sharma">
+                        <div class="author-info">
+                            <h4>Neha Sharma</h4>
+                            <p>Travel Blogger</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card card-4">
+                    <p class="review-quote">The service was reliable and made my vacation stress-free. I highly
+                        recommend it to anyone planning their holidays.</p>
+                    <div class="review-author">
+                        <img class="author-avatar" src="https://placehold.co/50x50/9b59b6/fff?text=VK"
+                            alt="Vikram Khanna">
+                        <div class="author-info">
+                            <h4>Vikram Khanna</h4>
+                            <p>Adventure Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card card-5">
+                    <p class="review-quote">It was a seamless experience, from searching for destinations to final
+                        booking. Everything worked perfectly for me.</p>
+                    <div class="review-author">
+                        <img class="author-avatar" src="https://placehold.co/50x50/e67e22/fff?text=PS"
+                            alt="Priya Singh">
+                        <div class="author-info">
+                            <h4>Priya Singh</h4>
+                            <p>Digital Marketer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card card-6">
+                    <p class="review-quote">Excellent platform with great travel options. The prices were fair and the
+                        service was better than expected.</p>
+                    <div class="review-author">
+                        <img class="author-avatar" src="https://placehold.co/50x50/555/fff?text=AM" alt="Arjun Mehta">
+                        <div class="author-info">
+                            <h4>Arjun Mehta</h4>
+                            <p>Explorer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="contact-section">
+            <div class="contact-grid">
+                <!-- Location Item -->
+                <div class="contact-item">
+                    <h3><i class="fa-solid fa-map-pin"></i> Location</h3>
+
+                    <h4>Travel Agency</h4>
+                <p>Delhi<br>India</p>
+                <h4>Travel Operator</h4>
+                <p>Chandigarh<br>India</p>
+                </div>
+
+                <!-- Give us a call Item -->
+                <div class="contact-item">
+                    <h3><i class="fa-solid fa-phone"></i> Give us a call</h3>
+
+                    <h4>Mobile Number</h4>
+                <p>Keshav Goyal "Owner" : +91 9781614587<br>Harnoor Singh "Owner" : +91 9041534628</p>
+                <h4>Office Number</h4>
+                <p>Joban Singh "Owner" : +91 7814528139<br>Ishdeep Singh "Owner" : +91 8708875589</p>
+                </div>
+
+                <!-- Write for anything Item -->
+                <div class="contact-item">
+                    <h3><i class="fa-solid fa-envelope"></i> Write for anything</h3>
+
+                    <h4>Quotes</h4>
+                <p>Write to this email for a detailed quotation<br>FinalDestination@travel.com and information.</p>
+                <h4>Consulting</h4>
+                <p>Our free consultation service can be requested here<br>FinalDestination@travel.com every day.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section with Form Overlay -->
+        <div class="map-section">
+            <iframe class="map-frame"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3591.902641778912!2d-80.1345919849791!3d25.79510528362615!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9b4b7f7397e55%3A0x6b2e5c8e2f0a5f7!2s1626%20Michigan%20Ave%2C%20Miami%20Beach%2C%20FL%2033139%2C%20USA!5e0!3m2!1sen!2sin!4v1628109885141!5m2!1sen!2sin"
+                allowfullscreen="" loading="lazy"></iframe>
+            <div class="subscribe-form-container">
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Stay up to date with the latest travel trends, exclusive deals, and destination guides.</p>
+                <form>
+                    <input type="email" name="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <img class="footer-logo" src="logo.png" alt="Footer Logo">
+            <p class="footer-text">
+                Explore the world with us. We offer personalized travel experiences that will create memories to last a
+                lifetime. Trust us with your next adventure.
+            </p>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+
+            <div class="copyright">
+                &copy; 2023 Final Destination. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

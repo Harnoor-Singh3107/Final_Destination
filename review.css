@@ -1,0 +1,179 @@
+body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000;
+            color: #fff;
+            margin: 0;
+        }
+
+        /* Hero Section with Image and Gradient */
+        .hero-review {
+            position: relative;
+            background-image: url('Images/iam_os-Ouw59wBPY64-unsplash.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+        }
+
+        .hero-review::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.4) 40%, rgba(0, 0, 0, 0.1) 60%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        .review-header-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 40px;
+        }
+
+        .review-header-left {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .review-title {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .review-header-right {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .review-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .explore-link {
+            color: #ff4757;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .explore-link:hover {
+            color: #ff6b81;
+        }
+
+        .explore-link svg {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .explore-link:hover svg {
+            transform: translateX(5px);
+        }
+
+        /* Review Cards Grid Section */
+        .review-cards-section {
+            background-color: #000;
+            padding: 50px 20px;
+        }
+        
+        .review-cards-grid {
+            /* max-width: 1200px; */
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-auto-rows: 300px;
+            gap: 20px;
+        }
+
+        .review-card {
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .review-card:nth-child(n) {
+            grid-column-start: span 2;
+        }
+        /* .review-card.card-1,
+        .review-card.card-2 {
+            grid-column: span 2;
+        }
+
+        .review-card.card-3,
+        .review-card.card-5 {
+            grid-column: span 2;
+            grid-row: span 2;
+        } */
+
+        .review-quote {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: auto;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: #888;
+            margin: 0;
+        }
+        
+        /* Responsive Overrides for smaller screens */
+        @media (max-width: 900px) {
+            .review-cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .review-card.card-1,
+            .review-card.card-2,
+            .review-card.card-3,
+            .review-card.card-5 {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .review-cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Package Details</title>
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="packages.css">
+    <link rel="stylesheet" href="categories.css">
+    <link rel="stylesheet" href="details.css"> 
+    <!-- <link rel="stylesheet" href="merged_styles.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <img class="logo" src="logo.png" alt="Logo">
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <nav>
+            <ul class="nav_links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="packages.html">Packages</a></li>
+            </ul>
+        </nav>
+        
+        <div id="logged-out-nav" class="header_right">
+            <a href="login.html" class="cta"><button>Login</button></a>
+        </div>
+        <div id="logged-in-nav" class="header_right profile-menu-container" style="display: none;">
+            <div class="profile-menu">
+                <i class="fa-solid fa-user-circle profile-icon" id="profile-icon-detail"></i>
+                <div class="dropdown-content" id="profile-dropdown-detail">
+                    <a href="profile.html">My Profile</a>
+                    <a href="#">Settings</a>
+                    <a href="#" id="sign-out-btn-detail">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="detail-container">
+        <div class="detail-wrapper"> 
+            
+            <div class="detail-content">
+                
+                <div class="detail-main-info">
+                    <h1 id="detail-title">Loading Package...</h1>
+                    <p id="detail-location-duration" class="location-duration"><i class="fa-solid fa-location-dot"></i> N/A | <i class="fa-solid fa-clock"></i> N/A</p>
+                    
+                    <div class="detail-image-box">
+                        <img id="detail-image" src="https://placehold.co/800x450/333/fff?text=Package+Image" alt="Destination Image" onerror="this.onerror=null;this.src='https://placehold.co/800x450/333/fff?text=Image+Unavailable';">
+                    </div>
+                    
+                    <h3>About This Trip</h3>
+                    <p id="detail-description" style="line-height: 1.6; color: #ccc;"></p>
+                    
+                    <h3 style="margin-top: 30px;">What's Included</h3>
+                    <ul class="feature-list" id="detail-features">
+                        </ul>
+                </div>
+                
+                <div class="booking-sidebar">
+                    <div class="booking-form-section">
+                        <h3>Reserve Your Spot</h3>
+                        <form id="detail-booking-form">
+                            <div class="form-group">
+                                <label for="travelers">Number of Travelers</label>
+                                <input type="number" id="travelers" value="1" min="1" required>
+                            </div>
+            
+                            <div class="form-group">
+                                <label for="start-date">Start Date</label>
+                                <input type="date" id="start-date" required>
+                            </div>
+
+                            <div class="form-group" style="display: flex; align-items: center;">
+                                <input type="checkbox" id="insurance" class="addon-checkbox">
+                                <label for="insurance" style="margin: 0;">Add Premium Travel Insurance (+$100 per person)</label>
+                            </div>
+                            
+                            <div class="summary-box">
+                                <p><span>Price per traveler:</span> <span id="summary-base-price">USD $0.00</span></p>
+                                <p><span>Total Travelers:</span> <span id="summary-travelers-count">1</span></p>
+                                <p><span>Insurance Cost:</span> <span id="summary-addons">USD $0.00</span></p>
+                                <p class="total"><span>Grand Total:</span> <span id="summary-total">USD $0.00</span></p>
+                            </div>
+            
+                            <button type="submit" class="book-button" id="proceed-to-payment" style="margin-top: 30px;">Proceed to Payment</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- Detail Page Script (Updated logic for per-person insurance cost and new data fields) ---
+        const detailForm = document.getElementById('detail-booking-form');
+        let currentPackage = null;
+        const BASE_INSURANCE_COST = 100; // Cost per person
+        
+        function loadPackageDetails() {
+            const packageDetailsString = localStorage.getItem('currentPackageDetails');
+            if (!packageDetailsString) {
+                document.querySelector('.detail-container').innerHTML = '<p style="text-align: center; margin-top: 150px; font-size: 1.5em;">Error: No package selected. Please go back to the <a href="index.html#packages-section" style="color: var(--primary-color);">Packages Page</a>.</p>';
+                return;
+            }
+
+            try {
+                currentPackage = JSON.parse(packageDetailsString);
+            } catch (e) {
+                console.error("Failed to parse package data.");
+                return;
+            }
+            
+            // Populate DOM elements
+            document.getElementById('page-title').textContent = `${currentPackage.title} Details`;
+            document.getElementById('detail-title').textContent = currentPackage.title;
+            // Updated to use location and country
+            document.getElementById('detail-location-duration').innerHTML = `<i class="fa-solid fa-location-dot"></i> ${currentPackage.location}, ${currentPackage.country} | <i class="fa-solid fa-clock"></i> ${currentPackage.duration} | <i class="fa-solid fa-tag"></i> ${currentPackage.category}`;
+            document.getElementById('detail-image').src = currentPackage.image;
+            document.getElementById('detail-image').alt = currentPackage.title;
+            document.getElementById('detail-description').textContent = currentPackage.description;
+            
+            // Features List
+            const featuresList = document.getElementById('detail-features');
+            featuresList.innerHTML = '';
+            currentPackage.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${feature}`; // Using solid circle check icon
+                featuresList.appendChild(li);
+            });
+            
+            // Set up initial summary and event listeners
+            document.getElementById('summary-base-price').textContent = `USD $${currentPackage.priceUSD.toLocaleString()}`;
+            
+            document.getElementById('travelers').addEventListener('input', updateSummary);
+            document.getElementById('insurance').addEventListener('change', updateSummary);
+            
+            // Set min date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('start-date').setAttribute('min', today);
+
+            updateSummary();
+        }
+
+        function updateSummary() {
+            if (!currentPackage) return;
+            
+            const numTravelers = parseInt(document.getElementById('travelers').value) || 1;
+            const hasInsurance = document.getElementById('insurance').checked;
+            
+            // Calculate Costs
+            const basePrice = currentPackage.priceUSD;
+            const packageSubtotal = basePrice * numTravelers;
+            
+            // Insurance cost is per person
+            const insuranceCost = hasInsurance ? BASE_INSURANCE_COST * numTravelers : 0;
+            
+            const grandTotal = packageSubtotal + insuranceCost;
+            
+            // Update Summary DOM
+            document.getElementById('summary-travelers-count').textContent = numTravelers;
+            document.getElementById('summary-addons').textContent = `USD $${insuranceCost.toLocaleString()}`;
+            document.getElementById('summary-total').textContent = `USD $${grandTotal.toLocaleString()}`;
+            
+            // Save booking selection temporarily for the payment page
+            localStorage.setItem('bookingTotal', grandTotal);
+            localStorage.setItem('bookingTravelers', numTravelers);
+            localStorage.setItem('bookingInsurance', hasInsurance);
+            localStorage.setItem('bookingPackageName', currentPackage.title); // Store package name for payment page
+        }
+
+        // Handle Form Submission
+        detailForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const startDate = document.getElementById('start-date').value;
+            
+            if (!startDate) {
+                console.error("Please select a valid start date for your trip.");
+                document.getElementById('start-date').focus();
+                return;
+            }
+            
+            // Check if date is in the future or today
+            const today = new Date().toISOString().split('T')[0];
+            if (startDate < today) {
+                console.error("The start date must be today or a future date.");
+                document.getElementById('start-date').focus();
+                return;
+            }
+
+            localStorage.setItem('bookingStartDate', startDate);
+            
+            // Redirect to the final payment page
+            window.location.href = 'payment.html';
+        });
+
+        // Initialize Profile/Login state for detail page header
+        const loggedOutNavDetail = document.getElementById('logged-out-nav');
+        const loggedInNavDetail = document.getElementById('logged-in-nav');
+        const profileIconDetail = document.getElementById('profile-icon-detail');
+        const profileDropdownDetail = document.getElementById('profile-dropdown-detail');
+        const signOutBtnDetail = document.getElementById('sign-out-btn-detail');
+
+        const isLoggedInDetail = localStorage.getItem('isLoggedIn') === 'true';
+
+        function updateHeaderUIDetail(isUserLoggedIn) {
+            if (isUserLoggedIn) {
+                if (loggedOutNavDetail) loggedOutNavDetail.style.display = 'none';
+                if (loggedInNavDetail) loggedInNavDetail.style.display = 'flex';
+            } else {
+                if (loggedOutNavDetail) loggedOutNavDetail.style.display = 'flex';
+                if (loggedInNavDetail) loggedInNavDetail.style.display = 'none';
+            }
+        }
+
+        updateHeaderUIDetail(isLoggedInDetail);
+
+        if (profileIconDetail) {
+            profileIconDetail.addEventListener('click', (e) => {
+                e.stopPropagation();
+                profileDropdownDetail.classList.toggle('show');
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (profileDropdownDetail && !profileIconDetail.contains(e.target)) {
+                profileDropdownDetail.classList.remove('show');
+            }
+        });
+
+        if (signOutBtnDetail) {
+            signOutBtnDetail.addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.setItem('isLoggedIn', 'false');
+                window.location.href = 'index.html';
+            });
+        }
+
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadPackageDetails);
+    </script>
+    </body>
+</html>

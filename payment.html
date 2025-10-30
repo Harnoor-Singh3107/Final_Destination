@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Checkout</title>
+    <link rel="stylesheet" href="packages.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .checkout-container {
+            max-width: 700px;
+            margin: 150px auto 50px auto;
+            padding: 40px;
+            background: #222;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            text-align: center;
+        }
+
+        .checkout-container h1 {
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        .booking-summary-list {
+            list-style: none;
+            padding: 0;
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .booking-summary-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #333;
+            font-size: 1.1em;
+        }
+
+        .booking-summary-list li:last-child {
+            border-bottom: none;
+            margin-top: 15px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .payment-form input, .payment-form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background-color: #333;
+            color: var(--light-text);
+        }
+
+        .card-details {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER (Copy from index.html) -->
+    <header>
+        <img class="logo" src="logo.png" alt="Logo">
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <nav>
+            <ul class="nav_links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="packages.html">Packages</a></li>
+            </ul>
+        </nav>
+        
+        <!-- DYNAMIC LOGIN/LOGOUT UI CONTAINER -->
+        <div id="logged-out-nav" class="header_right">
+            <a href="login.html" class="cta"><button>Login</button></a>
+        </div>
+        <div id="logged-in-nav" class="header_right profile-menu-container" style="display: none;">
+            <div class="profile-menu">
+                <i class="fa-solid fa-user-circle profile-icon"></i>
+                <div class="dropdown-content">
+                    <a href="profile.html">My Profile</a>
+                    <a href="#">Settings</a>
+                    <a href="#" id="sign-out-btn">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- END HEADER -->
+
+    <main class="checkout-container">
+        <h1>Final Checkout</h1>
+        
+        <ul class="booking-summary-list">
+            <li><span>Package:</span> <span id="checkout-package">N/A</span></li>
+            <li><span>Travelers:</span> <span id="checkout-travelers">N/A</span></li>
+            <li><span>Start Date:</span> <span id="checkout-date">N/A</span></li>
+            <li><span>Insurance:</span> <span id="checkout-insurance">N/A</span></li>
+            <li><span>Total Due:</span> <span id="checkout-total">USD $0.00</span></li>
+        </ul>
+        
+        <form class="payment-form" id="payment-form">
+            <h2>Payment Details</h2>
+            <input type="text" placeholder="Cardholder Name" required>
+            <input type="text" placeholder="Card Number" pattern="[0-9]{16}" title="16 digits only" required>
+            <div class="card-details">
+                <input type="text" placeholder="MM/YY" pattern="(0[1-9]|1[0-2])\/[0-9]{2}" title="MM/YY format" required>
+                <input type="text" placeholder="CVC" pattern="[0-9]{3,4}" title="3 or 4 digits" required>
+            </div>
+            
+            <button type="submit" class="book-button">Confirm Payment</button>
+        </form>
+
+    </main>
+
+    <script>
+        // --- Payment Page Script ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const packageDetails = JSON.parse(localStorage.getItem('currentPackageDetails'));
+            const total = localStorage.getItem('bookingTotal');
+            const travelers = localStorage.getItem('bookingTravelers');
+            const startDate = localStorage.getItem('bookingStartDate');
+            const insurance = localStorage.getItem('bookingInsurance') === 'true';
+
+            if (!packageDetails || !total) {
+                document.querySelector('.checkout-container').innerHTML = '<p style="font-size: 1.5em;">Booking session expired. Please start over.</p><a href="packages.html" class="book-button">Back to Packages</a>';
+                return;
+            }
+
+            // Populate Summary
+            document.getElementById('checkout-package').textContent = packageDetails.title;
+            document.getElementById('checkout-travelers').textContent = travelers;
+            document.getElementById('checkout-date').textContent = startDate;
+            document.getElementById('checkout-insurance').textContent = insurance ? 'Included (+$100)' : 'Not included';
+            document.getElementById('checkout-total').textContent = `USD $${parseFloat(total).toLocaleString()}`;
+            
+            // Handle Payment Submission
+            document.getElementById('payment-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                // In a real app, this would process the payment.
+                
+                alert(`Transaction Complete! You have successfully booked ${packageDetails.title} for USD $${parseFloat(total).toLocaleString()}. A confirmation email has been sent.`);
+                
+                // Clear booking state and redirect to home
+                localStorage.removeItem('currentPackageDetails');
+                localStorage.removeItem('selectedPackageId');
+                localStorage.removeItem('bookingTotal');
+                localStorage.removeItem('bookingTravelers');
+                localStorage.removeItem('bookingStartDate');
+                localStorage.removeItem('bookingInsurance');
+                
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>

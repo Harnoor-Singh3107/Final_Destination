@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Travel Packages</title>
+    <!-- <link rel="stylesheet" href="styles.css">  -->
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="packages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <!-- HEADER (Copy from index.html) -->
+    <header>
+        <img class="logo" src="logo.png" alt="Logo">
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <nav>
+            <ul class="nav_links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="packages.html">Packages</a></li>
+            </ul>
+        </nav>
+        
+        <!-- DYNAMIC LOGIN/LOGOUT UI CONTAINER -->
+        <div id="logged-out-nav" class="header_right">
+            <a href="login.html" class="cta"><button>Login</button></a>
+        </div>
+        <div id="logged-in-nav" class="header_right profile-menu-container" style="display: none;">
+            <div class="profile-menu">
+                <i class="fa-solid fa-user-circle profile-icon"></i>
+                <div class="dropdown-content">
+                    <a href="profile.html">My Profile</a>
+                    <a href="#">Settings</a>
+                    <a href="#" id="sign-out-btn">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- END HEADER -->
+
+    <main class="packages-main">
+        <h1 class="section-title">Dream <span>Destinations</span></h1>
+        
+        <!-- Dynamic Filter and Search Controls -->
+        <div class="filter-controls">
+            <input type="text" id="search-input" placeholder="Search by location or title..." aria-label="Search packages">
+            
+            <select id="category-filter" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <!-- Options populated by JS -->
+            </select>
+            
+            <select id="price-sort" aria-label="Sort by price">
+                <option value="default">Sort by Price</option>
+                <option value="low-to-high">Price: Low to High</option>
+                <option value="high-to-low">Price: High to Low</option>
+            </select>
+        </div>
+        
+        <!-- Package Grid Container -->
+        <div class="package-grid" id="package-grid">
+            <!-- Dynamic package cards will be inserted here by packages.js -->
+            <p id="loading-indicator" style="text-align: center;">Loading packages...</p>
+        </div>
+
+    </main>
+
+    <!-- JS for general functionality (login state) and packages logic -->
+    <script src="main.js"></script>
+    <script src="packages.js"></script>
+</body>
+</html>

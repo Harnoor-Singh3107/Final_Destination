@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Advanced Form Validation</title>
+  <link rel="stylesheet" href="login-page.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <h2>CREATE ACCOUNT</h2>
+    <p>Join our exclusive travel community</p>
+
+    <div class="progress-bar">
+      <div class="step-text active">
+        <div class="step">1</div>
+        <h4>Account Setup</h4>
+      </div>
+      <div class="step-text">
+        <div class="step">2</div>
+        <h4>Personal Info</h4>
+      </div>
+      <div class="step-text">
+        <div class="step">3</div>
+        <h4>Confirmation</h4>
+      </div>
+    </div>
+
+    <form id="MultiStepForm" action="#" method="POST">
+      <div class="form-step active">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Create a password" required />
+        </div>
+        <div class="password-strength-checker">
+          <p>Password must contain:</p>
+          <ul>
+            <li id="len" class="invalid">✘ 8+ Characters</li>
+            <li id="upper" class="invalid">✘ Uppercase Letter</li>
+            <li id="lower" class="invalid">✘ Lowercase Letter</li>
+            <li id="num" class="invalid">✘ Number</li>
+            <li id="special" class="invalid">✘ Special Character</li>
+          </ul>
+        </div>
+        <button type="button" class="next-btn">Next</button>
+      </div>
+
+      <div class="form-step">
+        <div class="form-group">
+          <label for="full-name">Full Name</label>
+          <input type="text" id="full-name" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="country">Country/Region</label>
+          <select id="country" required>
+            <option value="">Select a country</option>
+            <option value="usa">United States</option>
+            <option value="can">Canada</option>
+            <option value="mex">Mexico</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="(123) 456-7890" required />
+        </div>
+        <div class="button-group">
+          <button type="button" class="prev-btn">Previous</button>
+          <button type="button" class="next-btn">Next</button>
+        </div>
+      </div>
+
+      <div class="form-step">
+        <div class="checkbox">
+          <input type="checkbox" id="terms" required />
+          <label for="terms">I agree to the <a href="#">Terms & Conditions</a></label>
+        </div>
+        <div class="checkbox">
+          <input type="checkbox" id="privacy" required />
+          <label for="privacy">I have read the <a href="#">Privacy Policy</a></label>
+        </div>
+        <div class="button-group">
+          <button type="button" class="prev-btn">Previous</button>
+          <button type="submit">FINISH & LOGIN</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const steps = document.querySelectorAll(".form-step");
+      const stepTexts = document.querySelectorAll(".step-text");
+      let currentStep = 0;
+
+      // Function to check if the current step's required fields are valid
+      function validateStep(stepIndex) {
+        const currentForm = steps[stepIndex];
+        const requiredInputs = currentForm.querySelectorAll('[required]');
+
+        for (const input of requiredInputs) {
+          if (!input.checkValidity()) {
+            input.reportValidity();
+            return false;
+          }
+        }
+
+        // Additional check for step 1 (Password strength)
+        if (stepIndex === 0) {
+          // Check if all password strength list items are marked 'valid'
+          const invalidRules = currentForm.querySelectorAll('.password-strength-checker .invalid');
+          if (invalidRules.length > 0) {
+            alert("Please meet all password strength requirements before proceeding.");
+            return false;
+          }
+        }
+
+        return true;
+      }
+
+      function showStep(stepIndex) {
+        if (stepIndex < 0 || stepIndex >= steps.length) return;
+        currentStep = stepIndex;
+
+        // Update step visibility
+        steps.forEach((step, i) => {
+          step.style.display = i === currentStep ? "block" : "none";
+        });
+
+        // Update progress bar
+        stepTexts.forEach((text, i) => {
+          text.classList.toggle("active", i <= currentStep);
+        });
+      }
+
+      // Event listeners for Next/Previous buttons
+      document.querySelectorAll(".next-btn").forEach(button => {
+        button.addEventListener("click", () => {
+          if (validateStep(currentStep)) {
+            showStep(currentStep + 1);
+          }
+        });
+      });
+
+      document.querySelectorAll(".prev-btn").forEach(button => {
+        button.addEventListener("click", () => {
+          showStep(currentStep - 1);
+        });
+      });
+
+      // --- NEW SUBMISSION LOGIC ---
+      // MODIFIED SUBMISSION LOGIC IN login.html SCRIPT TAG
+
+      document.getElementById("MultiStepForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // 1. Get final confirmation inputs
+        const terms = document.getElementById("terms").checked;
+        const privacy = document.getElementById("privacy").checked;
+        if (!terms || !privacy) { alert("You must agree to the policies."); return; }
+
+        // 2. Gather user data from the form fields
+        const userData = {
+          fullName: document.getElementById("full-name").value,
+          email: document.getElementById("email").value,
+          country: document.getElementById("country").value,
+          phone: document.getElementById("phone").value
+        };
+
+        // 3. Store the data in local storage
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('currentUser', JSON.stringify(userData)); // Store user data as a JSON string
+
+        // 4. Redirect to the new Profile page
+        window.location.href = "index.html";
+      });
+      // --- END NEW SUBMISSION LOGIC ---
+
+      // Password strength validator (Original logic from your file)
+      const password = document.getElementById("password");
+      const rules = [
+        { regex: /.{8,}/, element: "len", text: "8+ Characters" },
+        { regex: /[A-Z]/, element: "upper", text: "Uppercase Letter" },
+        { regex: /[a-z]/, element: "lower", text: "Lowercase Letter" },
+        { regex: /[0-9]/, element: "num", text: "Number" },
+        { regex: /[^A-Za-z0-9]/, element: "special", text: "Special Character" }
+      ];
+
+      password.addEventListener("input", () => {
+        const val = password.value;
+        rules.forEach(rule => {
+          const el = document.getElementById(rule.element);
+          if (rule.regex.test(val)) {
+            el.classList.remove("invalid");
+            el.classList.add("valid");
+            el.innerText = `✔ ${rule.text}`;
+          } else {
+            el.classList.remove("valid");
+            el.classList.add("invalid");
+            el.innerText = `✘ ${rule.text}`;
+          }
+        });
+      });
+
+      // Initialize the form to the first step
+      showStep(0);
+    });
+  </script>
+</body>
+
+</html>

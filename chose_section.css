@@ -1,0 +1,162 @@
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,500&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap');
+
+        :root {
+            --primary-color: #e53935;
+            --dark-background: #1a1a1a;
+            --light-text: #f0f0f0;
+            --accent-blue: #0088A9;
+        }
+
+        body {
+            background-color: var(--dark-background);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--light-text);
+            /* padding: 40px 20px; */
+        }
+
+        .why-choose-us {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title-container {
+            margin-bottom: 40px;
+        }
+
+        .section-title-container h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            line-height: 1.1;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .section-title-container h1 span {
+            color: var(--primary-color);
+        }
+
+        .main-content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            text-align: left;
+        }
+        
+        @media (min-width: 768px) {
+            .main-content-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 60px;
+            }
+        }
+        
+        .left-column, .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .why-choose-us-label {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 5px;
+            width: fit-content;
+            margin-bottom: 20px;
+        }
+
+        .main-title-container h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            line-height: 1;
+            text-transform: uppercase;
+            color: var(--light-text);
+            font-weight: 700;
+        }
+
+        .main-title-container h1 span {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .right-text-container {
+            line-height: 1.6;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .learn-more-link {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--primary-color);
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .learn-more-link svg {
+            width: 15px;
+            height: 15px;
+            fill: var(--primary-color);
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 15px;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 400px;
+        }
+        
+
+        .image-grid .main-image {
+            grid-column: 1 / 2;
+            grid-row: 1 / 3;
+        }
+        
+        .image-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: all 0.5s ease;
+        }
+
+        .category-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: flex-start;
+        }
+        
+        @media (min-width: 768px) {
+            .category-buttons {
+                justify-content: flex-start;
+            }
+        }
+
+        .category-buttons button {
+            background-color: transparent;
+            color: var(--light-text);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-buttons button:hover,
+        .category-buttons button.active {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
